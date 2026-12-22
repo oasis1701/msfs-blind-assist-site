@@ -53,6 +53,11 @@ builds and checks the site for every pull request, and deploys only from `main`.
 The site rebuilds on every push to `main`, every six hours, and when the app's release
 and preview workflows ask after a release or a merge.
 
+The six-hourly rebuild is a workflow of its own, `rebuild-timer.yml`, because GitHub
+disables scheduled workflows in a public repository after 60 days without activity. If that
+happens, pushes and the app's requests still deploy the site. To turn the timer back on, run
+`gh workflow enable rebuild-timer.yml`.
+
 ## The custom domain
 
 The site is served at https://msfsblindassist.com. Three settings make that work:

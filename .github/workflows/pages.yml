@@ -13,15 +13,15 @@ name: Deploy to GitHub Pages
 # Each edition also gets one-page.html, the whole guide on one page, built by the app's own
 # tools/GuideBuilder, which then checks every link in the built guide.
 #
-# It deploys on a push to main, every six hours, by hand, and when the app's release.yml or
-# preview.yml asks after a release or a merge (gh workflow run, with the app repository's
-# SITE_PAGES_TOKEN secret). On a pull request it builds and checks without deploying.
+# It deploys on a push to main, by hand, when the app's release.yml or preview.yml asks after
+# a release or a merge (gh workflow run, with the app repository's SITE_PAGES_TOKEN secret),
+# and every six hours when rebuild-timer.yml starts it. Never add a schedule here: GitHub
+# would disable this whole workflow after 60 days without activity (see rebuild-timer.yml).
+# On a pull request it builds and checks without deploying.
 on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    - cron: '17 */6 * * *'
   workflow_dispatch:
     inputs:
       preview_ref:

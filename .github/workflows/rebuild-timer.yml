@@ -1,0 +1,26 @@
+name: Six-hourly rebuild
+
+# Starts the deploy workflow (pages.yml) every six hours, as a fallback for a rebuild request
+# from the app repository that never arrived (an expired SITE_PAGES_TOKEN, say).
+#
+# The timer is kept out of pages.yml on purpose. In a public repository GitHub disables a
+# workflow that has a schedule after 60 days without repository activity, and a disabled
+# workflow ignores every other trigger too: pushes, hand-started runs and the app's requests.
+# That stopped all deploys on 20 December 2026. Here, only this timer can be disabled.
+# To turn it back on: gh workflow enable rebuild-timer.yml
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  start-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Start the deploy workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
